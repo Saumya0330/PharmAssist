@@ -1,0 +1,7 @@
+*.md
+backend/dummyData/report_data_cache.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
