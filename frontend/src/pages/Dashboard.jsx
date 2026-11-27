@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useAuth, UserButton } from "@clerk/clerk-react";
+import { useAuth, UserButton } from "@clerk/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -815,14 +815,7 @@ export default function GeminiDashboard() {
       let textToSend = intelText.trim();
       if (broadcastUploadedFile) {
         setIsBroadcastUploading(true);
-        const formData = new FormData();
-        formData.append("file", broadcastUploadedFile);
-        const uploadResponse = await fetch("http://localhost:8000/news/parse-document", {
-          method: "POST",
-          body: formData,
-        });
-        if (!uploadResponse.ok) throw new Error("File upload failed");
-        const uploadData = await uploadResponse.json();
+        const uploadData = await api.parseDocument(broadcastUploadedFile);
         const parsedText = uploadData.parsed_content || "";
         textToSend = textToSend ? `${textToSend}\n\n${parsedText}` : parsedText;
         setIsBroadcastUploading(false);
@@ -1244,7 +1237,6 @@ export default function GeminiDashboard() {
                     Sessions {mappedChats.length}
                   </div>
                   <UserButton
-                    afterSignOutUrl="/"
                     appearance={{
                       elements: {
                         avatarBox: "w-9 h-9 rounded-xl border border-border/60",

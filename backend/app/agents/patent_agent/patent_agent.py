@@ -18,6 +18,7 @@ import json
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
+from app.core.config import LLM_MODEL
 from crewai import Agent, LLM
 
 from app.services.viz_builder import build_patent_visualizations
@@ -25,7 +26,7 @@ from app.services.agent_scorer import score_patent
 from .tools import discover_patents, verify_patent_blocking, fto_decision_engine
 
 # LLM for prompt extraction (matches clinical_agent pattern)
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=400)
+llm = LLM(model=LLM_MODEL, max_tokens=400)
 
 # Agent definition (kept for backwards compatibility)
 patent_agent = Agent(

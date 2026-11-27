@@ -4,11 +4,12 @@ import json
 import io
 from typing import Optional
 
+from app.core.config import LLM_MODEL
 from crewai import Agent, LLM
 from app.services.agent_scorer import score_internal_knowledge
 
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=400)
-llm_large = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=4096)
+llm = LLM(model=LLM_MODEL, max_tokens=400)
+llm_large = LLM(model=LLM_MODEL, max_tokens=4096)
 
 internal_knowledge_agent = Agent(
     role="Internal Knowledge Agent",

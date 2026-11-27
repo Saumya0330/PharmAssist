@@ -14,7 +14,6 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from pydantic import BaseModel, Field
 from typing import Optional, List
 import uuid
-import os
 
 from app.core.db import DatabaseManager, get_db
 from app.core.auth import get_current_user
@@ -437,8 +436,9 @@ async def broadcast_intel(
 
     # Extract keywords from intel using LLM
     try:
-        from openai import OpenAI
-        llm_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        from crewai import LLM
+        from app.core.config import LLM_MODEL
+        llm_client = LLM(model=LLM_MODEL, temperature=0.1, max_tokens=300)
         keywords = extract_keywords_from_intel(request.text, llm_client)
     except Exception as e:
         print(f"LLM keyword extraction failed: {e}")

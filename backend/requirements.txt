@@ -1,5 +1,4 @@
-crewai>=0.28.0
-groq>=0.4.0
+crewai[google-genai]>=0.28.0
 requests>=2.31.0
 fastapi>=0.109.0
 uvicorn>=0.27.0
@@ -23,6 +22,5 @@ fastapi-sso>=0.20.0
 apscheduler>=3.11.0
 SpeechRecognition>=3.10.0
 playwright>=1.40.0
-langchain_groq>=0.1.0
 certifi>=2023.7.22
 email-validator>=2.0.0

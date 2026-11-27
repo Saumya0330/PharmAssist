@@ -49,17 +49,10 @@ Text: {intel_text}
 
 Keywords (comma-separated, lowercase):"""
 
-            response = llm_client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt}
-                ],
-                temperature=0.1,
-                max_tokens=300,
-            )
-            
-            result = response.choices[0].message.content.strip()
+            result = llm_client.call(messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ]).strip()
             
             if result and result.upper() != "NONE":
                 # Parse comma-separated keywords

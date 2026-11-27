@@ -1,4 +1,4 @@
-import { SignIn } from "@clerk/clerk-react";
+import { SignIn } from "@clerk/react";
 import { Pill } from "lucide-react";
 
 /**
@@ -24,7 +24,7 @@ export default function SignInPage() {
       <SignIn
         routing="virtual"
         signUpUrl="/sign-up"
-        afterSignInUrl="/"
+        fallbackRedirectUrl="/"
         appearance={{
           variables: {
             colorPrimary: "#2dd4bf",

@@ -11,17 +11,15 @@ Features:
 - HTML & PDF output support
 """
 
-import os
 import json
 from datetime import datetime
 from typing import Dict, Any, List, Optional
 from dataclasses import asdict
 
-from crewai import Agent, Task, Crew, Process
+from crewai import Agent, Task, Crew, Process, LLM
 from crewai.tools import tool
 
-# LangChain imports
-from langchain_google_genai import ChatGoogleGenerativeAI
+from app.core.config import LLM_MODEL
 
 # Local imports
 from .report_schema import (
@@ -41,12 +39,11 @@ from .report_schema import (
 from .report_template import PharmReportTemplate
 
 
-# Initialize LLM (using Groq like other agents)
+# Initialize the configured Gemini model
 def get_llm():
     """Get the Gemini LLM instance"""
-    return ChatGoogleGenerativeAI(
-        google_api_key=os.getenv("GEMINI_API_KEY"),
-        model="gemini-3.6-flash",
+    return LLM(
+        model=LLM_MODEL,
         temperature=0.3,  # Lower temperature for structured report generation
     )
 

@@ -9,6 +9,9 @@ from dotenv import load_dotenv
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(BACKEND_DIR / ".env")
 
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+LLM_MODEL = f"gemini/{GEMINI_MODEL}"
+
 DATA_DIR = BACKEND_DIR / "dummyData"
 MOCK_DATA_DIR = BACKEND_DIR / "mockData"
 

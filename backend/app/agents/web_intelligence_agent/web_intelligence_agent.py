@@ -12,6 +12,7 @@ from typing import Dict, Optional, Tuple
 from dotenv import load_dotenv
 load_dotenv()
 
+from app.core.config import LLM_MODEL
 from crewai import LLM
 
 from .utils.region_normalizer import normalize_region
@@ -28,7 +29,7 @@ from .tools import (
 logger = logging.getLogger(__name__)
 
 # Initialize LLM (same as clinical_agent)
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=400)
+llm = LLM(model=LLM_MODEL, max_tokens=400)
 
 
 def _parse_user_input(text: str) -> Dict:
@@ -142,7 +143,7 @@ Return JSON:"""
         logger.warning(f"LLM extraction failed (using fallback parser): {e}")
         # Check if it's an API key error
         if "invalid_api_key" in str(e).lower() or "api key" in str(e).lower():
-            logger.info("Tip: Set GROQ_API_KEY environment variable for better query parsing")
+            logger.info("Tip: Set GEMINI_API_KEY environment variable for better query parsing")
     
     # Fallback to regex-based extraction
     return _regex_extract_query(text)

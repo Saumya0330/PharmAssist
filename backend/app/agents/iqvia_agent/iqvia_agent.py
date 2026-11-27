@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from app.core.config import LLM_MODEL
 from crewai import Agent, LLM
 
 from app.services.viz_builder import build_iqvia_visualizations
@@ -9,7 +10,7 @@ from .tools.calculate_cagr import calculate_cagr
 from .tools.fetch_statista_infographics import fetch_statista_infographics
 from .tools.mock_data_generator import generate_mock_market_data, generate_mock_cagr
 
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=400)
+llm = LLM(model=LLM_MODEL, max_tokens=400)
 
 iqvia_agent = Agent(
     role="IQVIA Market Intelligence Agent",

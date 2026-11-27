@@ -4,6 +4,7 @@ from typing import Optional
 import re
 import uuid
 import secrets
+import certifi
 from datetime import datetime, timedelta
 from fastapi import Request
 from pymongo import MongoClient, ASCENDING
@@ -18,9 +19,12 @@ class DatabaseManager:
             raise ValueError("MONGO_URI not found in environment variables")
 
         try:
+            # Atlas uses TLS; Python installations may lack a system CA bundle.
+            tls_options = {"tlsCAFile": certifi.where()} if MONGO_URI.startswith("mongodb+srv://") else {}
             # Configure MongoDB with longer timeouts and connection pool settings
             self.client = MongoClient(
                 MONGO_URI,
+                **tls_options,
                 maxPoolSize=50,
                 minPoolSize=10,
                 maxIdleTimeMS=45000,

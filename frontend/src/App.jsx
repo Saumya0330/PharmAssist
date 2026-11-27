@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "@clerk/react";
 import { useEffect } from "react";
 import Dasboard from "./pages/Dashboard";
 import JoinShareLink from "./components/JoinShareLink";

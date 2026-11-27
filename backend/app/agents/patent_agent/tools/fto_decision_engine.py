@@ -53,6 +53,7 @@ CONFIDENCE LEVELS:
 """
 
 from crewai.tools import tool
+from app.core.config import LLM_MODEL
 from crewai import LLM
 from typing import Dict, Any, List
 from datetime import datetime
@@ -123,13 +124,13 @@ def _get_summary_llm():
     # Try to initialize LLM
     try:
         import os
-        api_key = os.getenv("GROQ_API_KEY") or os.getenv("groq_api_key")
+        api_key = os.getenv("GEMINI_API_KEY")
         
         if not api_key:
             _llm_available = False
             return None
         
-        _summary_llm = LLM(model="groq/llama-3.3-70b-versatile", temperature=0.3, max_tokens=500)
+        _summary_llm = LLM(model=LLM_MODEL, temperature=0.3, max_tokens=500)
         _llm_available = True
         return _summary_llm
     except Exception as e:

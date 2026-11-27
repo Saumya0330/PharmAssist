@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import json
 
+from app.core.config import LLM_MODEL
 from crewai import Agent, LLM
 
 from app.services.viz_builder import build_exim_visualizations
 from app.services.agent_scorer import score_exim
 from .tools.fetch_exim_data import fetch_exim_data, _fetch_exim_data_impl
 
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=400)
-llm_large = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=4096)
+llm = LLM(model=LLM_MODEL, max_tokens=400)
+llm_large = LLM(model=LLM_MODEL, max_tokens=4096)
 
 exim_agent = Agent(
     role="EXIM Trends Agent",

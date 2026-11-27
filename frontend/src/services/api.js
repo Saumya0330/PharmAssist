@@ -68,6 +68,17 @@ async function authFetch(url, options = {}) {
 }
 
 export const api = {
+  async parseDocument(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await authFetch(`${API_BASE_URL}/news/parse-document`, {
+      method: "POST",
+      body: formData,
+    });
+    if (!response.ok) throw new Error("File upload failed");
+    return response.json();
+  },
+
   async analyze(sessionId, prompt) {
     if (!sessionId) throw new Error("Session ID is required");
 

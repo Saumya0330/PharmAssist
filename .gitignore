@@ -1,7 +1,56 @@
-*.md
+# Local configuration and credentials (keep shareable templates tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.pem
+*.key
+
+# Python environments, bytecode, packaging, and tool caches
+.venv/
+.vnev/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+# JavaScript dependencies and build/test output
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.nyc_output/
+.vite/
+*.tsbuildinfo
+
+# Generated application output; retain dummyData/ and mockData/ fixtures
+debug_reports/
+generated_reports/
 backend/dummyData/report_data_cache.json
-backend/.env
-frontend/.env
-frontend/.env.example
-backend/.env.example
-.env.example
+logs/
+*.log
+.cache/
+
+# Local editor, OS, and deployment state
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.local
+.vercel/

@@ -1,10 +1,11 @@
 from crewai.tools import tool
+from app.core.config import LLM_MODEL
 from crewai import LLM
 import json
 from app.apis.iqvia_api import fetch_statista_search
 
 
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=200)
+llm = LLM(model=LLM_MODEL, max_tokens=200)
 
 
 # --------------------------------------------------

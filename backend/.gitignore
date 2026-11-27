@@ -1,8 +1,5 @@
-.venv
-__pycache__/
-debug_reports/
-generated_reports/
-*.log
-node_modules
+# Shared rules live in ../.gitignore.
 .env
-.env.example
+.env.*
+!.env.example
+!.env.*.example

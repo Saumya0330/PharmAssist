@@ -10,10 +10,11 @@ from dataclasses import dataclass
 import json
 import re
 
+from app.core.config import LLM_MODEL
 from crewai import LLM
 
 # Initialize LLM - same pattern as working agents (iqvia_agent)
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=500)
+llm = LLM(model=LLM_MODEL, max_tokens=500)
 
 
 VOICE_ASSISTANT_SYSTEM = """You are a friendly voice assistant for PharmAssist, a pharmaceutical intelligence platform.

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from app.core.config import LLM_MODEL
 from crewai import Agent, LLM
 
 from app.services.viz_builder import build_clinical_visualizations
@@ -9,7 +10,7 @@ from app.services.agent_scorer import score_clinical
 from .tools.analyze_trial_phases import analyze_trial_phases
 from .tools.fetch_clinical_trials import fetch_clinical_trials
 
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=400)
+llm = LLM(model=LLM_MODEL, max_tokens=400)
 
 clinical_agent = Agent(
     role="Clinical Trials Agent",

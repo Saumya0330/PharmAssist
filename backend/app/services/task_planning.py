@@ -1,9 +1,10 @@
+from app.core.config import LLM_MODEL
 from crewai import LLM
 import json
 import re
 
 llm = LLM(
-    model="gemini/gemini-3.6-flash",
+    model=LLM_MODEL,
     max_tokens=600
 )
 

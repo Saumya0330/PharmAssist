@@ -6,6 +6,7 @@ Uses LLM for claim interpretation with strict governance rules.
 """
 
 from crewai.tools import tool
+from app.core.config import LLM_MODEL
 from crewai import LLM
 import requests
 import re
@@ -30,7 +31,7 @@ def _get_claim_llm():
     """Lazy initialization of LLM for claim analysis."""
     global _claim_llm
     if _claim_llm is None:
-        _claim_llm = LLM(model="groq/llama-3.3-70b-versatile", temperature=0.1, max_tokens=1000)
+        _claim_llm = LLM(model=LLM_MODEL, temperature=0.1, max_tokens=1000)
     return _claim_llm
 
 # Claim type to blocking severity mapping

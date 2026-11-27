@@ -7,11 +7,12 @@ This replaces individual agent-level parameter extraction and reduces API calls.
 Returns a unified params dict that can be passed to any agent.
 """
 
+from app.core.config import LLM_MODEL
 from crewai import LLM
 import json
 
 llm = LLM(
-    model="gemini/gemini-3.6-flash",
+    model=LLM_MODEL,
     max_tokens=1000,
     temperature=0.3
 )

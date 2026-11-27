@@ -3,12 +3,13 @@
 import logging
 import json
 from typing import Dict, List
+from app.core.config import LLM_MODEL
 from crewai import LLM
 
 logger = logging.getLogger(__name__)
 
 # Initialize LLM (same model as clinical agent)
-llm = LLM(model="groq/llama-3.3-70b-versatile", max_tokens=600)
+llm = LLM(model=LLM_MODEL, max_tokens=600)
 
 
 def summarize(context: Dict) -> Dict:
