@@ -54,3 +54,25 @@ Thumbs.db
 *~
 *.local
 .vercel/
+
+# Deployment configuration stays on the original machine, outside Git.
+Dockerfile
+Dockerfile.*
+*.Dockerfile
+.dockerignore
+docker-compose*.yml
+docker-compose*.yaml
+compose.yml
+compose.yaml
+compose.*.yml
+compose.*.yaml
+Caddyfile
+Caddyfile.*
+caddy*.json
+caddy*.yml
+caddy*.yaml
+nginx.conf
+vercel.json
+netlify.toml
+**/.github/workflows/deploy*.yml
+**/.github/workflows/deploy*.yaml

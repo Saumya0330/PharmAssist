@@ -2,6 +2,8 @@
 
 PharmAssist is a pharmaceutical intelligence application with a React/Vite frontend, a FastAPI backend, CrewAI agents using Gemini, Clerk authentication, and MongoDB persistence. It combines market, trade, patent, clinical, internal-document, and web intelligence with PDF reports and voice interaction.
 
+This repository is shared for local development on another computer. It includes the application source, data fixtures, dependency manifests and frontend lockfile, tests, and safe environment templates. Deployment workflows, Docker/Compose files, Caddy configuration, and hosting configuration are excluded from the current Git tree. Existing copies on the original machine are kept locally and ignored by Git.
+
 ## Repository layout
 
 ```text
@@ -13,12 +15,11 @@ pharmassist/                 # Git repository root; run Git commands here
 │   ├── tests/
 │   ├── .env.example        # Backend configuration template
 │   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   ├── .env.example        # Public frontend configuration template
-│   ├── package.json
-│   └── package-lock.json
-└── docker-compose.yml      # Currently starts the backend only
+└── frontend/
+    ├── src/
+    ├── .env.example        # Public frontend configuration template
+    ├── package.json
+    └── package-lock.json
 ```
 
 The parent `Pharm_Assist/` directory on the original machine is a workspace, not this project's Git root. A normal clone places this README directly at the cloned repository root.
@@ -28,10 +29,9 @@ The parent `Pharm_Assist/` directory on the original machine is a workspace, not
 - Git.
 - Python 3.12 for the commands below. The original workspace has a Python 3.12.4 environment; other Python versions have not been validated by this guide.
 - Node.js satisfying `^20.19.0 || >=22.12.0`, as required by the locked Vite packages, and npm.
-- A running MongoDB server or MongoDB Atlas deployment.
+- A running local MongoDB server or a MongoDB Atlas database.
 - Your own Gemini and Clerk credentials, plus internet access for authentication, model calls, and live data sources.
 - Playwright Chromium for PDF generation; Linux also needs its browser system libraries.
-- Docker with Compose if using the optional container setup.
 
 ## Clone and configure your own copy
 
@@ -60,8 +60,8 @@ Only copy the templates for a new setup; preserve an existing `.env` file if it 
 | `MONGO_URI` | `backend/.env` | Database connection string, not an API key. Defaults to `mongodb://localhost:27017`. For Atlas, use your own URI, database user, and network access configuration. |
 | `MONGO_DB_NAME` | `backend/.env` | Optional database name; defaults to `pharmassist_db`. Choose a separate name for independent environments. |
 | `MONGO_CHAT_COLLECTION` | `backend/.env` | Optional session collection; defaults to `chat_sessions`. |
-| `FRONTEND_URL` | `backend/.env` | Browser origin allowed by CORS. Use `http://localhost:5173` locally and your frontend's HTTPS origin when deployed. |
-| `VITE_API_URL` | `frontend/.env` | Backend base URL. Use `http://localhost:8000` locally, your backend HTTPS URL when deployed, or `/api` with a correctly configured proxy. |
+| `FRONTEND_URL` | `backend/.env` | Browser origin allowed by CORS. Use `http://localhost:5173` for local development. |
+| `VITE_API_URL` | `frontend/.env` | Backend base URL. Use `http://localhost:8000` for the local API. |
 | `OPENAI_API_KEY` | `backend/.env` | Optional; used only for backend audio transcription via OpenAI Whisper. Gemini analysis and browser speech recognition do not need it. |
 
 Values prefixed with `VITE_` are included in the browser bundle. Put only public configuration there. Real `.env` files are ignored by Git; the committed `.env.example` files contain placeholders only.
@@ -71,12 +71,11 @@ No IQVIA, Statista, ClinicalTrials.gov, patent, or COMTRADE API key is read by t
 ### Changes needed after cloning
 
 1. Replace the backend Gemini, model, Clerk, and MongoDB configuration with your own values.
-2. Set the frontend Clerk publishable key to match the backend. Configure your own Clerk application's sign-in options and deployment domains as needed.
+2. Set the frontend Clerk publishable key to match the backend and configure your Clerk application's sign-in options for local development.
 3. Start MongoDB before the API. For [MongoDB Atlas](https://www.mongodb.com/docs/get-started/), create a database user, permit the backend machine's network access, and copy its connection URI into `MONGO_URI`. URL-encode special characters in database credentials inside a URI.
-4. Set `FRONTEND_URL` and `VITE_API_URL` for the machine or deployment you are using. In a browser on another machine, `localhost` refers to that browser's machine; use a backend address it can reach.
-5. If deploying with Vercel's `/api` proxy, replace the existing hard-coded backend destination in `frontend/vercel.json` with your own backend URL, and set `VITE_API_URL=/api`. For direct API access, set `VITE_API_URL` to your backend's HTTPS URL and configure CORS accordingly.
-6. Keep `backend/dummyData/` and `backend/mockData/` with the source. Replacing them with your own data or live integrations requires preserving the expected schemas.
-7. Set your fork or new repository as Git's `origin` before pushing; see the commands below.
+4. Run both the backend and frontend on the destination computer, using `FRONTEND_URL=http://localhost:5173` and `VITE_API_URL=http://localhost:8000`. In a browser on another machine, `localhost` refers to that browser's machine.
+5. Keep `backend/dummyData/` and `backend/mockData/` with the source. Replacing them with your own data or live integrations requires preserving the expected schemas.
+6. Set your fork or new repository as Git's `origin` before pushing; see the commands below.
 
 For a standard local setup, configuration is in the two `.env` files; the application resolves its data paths relative to the backend directory. You do not need to replace the original author's filesystem paths in the source.
 
@@ -134,7 +133,7 @@ npm ci
 npm run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Open `http://localhost:5173` and sign in using your configured Clerk application. `npm ci` installs the committed lockfile without re-resolving package versions. Restart Vite after changing frontend environment variables; deployed Vite builds must be rebuilt for those changes to take effect.
+Open `http://localhost:5173` and sign in using your configured Clerk application. `npm ci` installs the committed lockfile without re-resolving package versions. Restart Vite after changing frontend environment variables.
 
 ### 3. Verify the setup
 
@@ -162,22 +161,6 @@ npm run lint
 
 These are verification commands, not a claim that a fresh installation or all checks have passed on every operating system.
 
-## Optional Docker backend
-
-The current Compose file enables only the backend. It does not start MongoDB, and its frontend service is commented out. Start the frontend separately using the instructions above.
-
-Before running Compose, configure `backend/.env` with a database URI reachable **from the container**. `localhost` inside the backend container refers to that container. Use an Atlas URI, a database service on a shared Docker network, or an appropriate host address. Docker Desktop commonly provides `host.docker.internal` for a host database; Linux host access may need an explicit host-gateway mapping.
-
-From the repository root:
-
-```bash
-docker compose up --build backend
-```
-
-Stop it from another terminal with `docker compose down`.
-
-The Dockerfile uses a Playwright 1.48.0 base image while Python requirements allow newer Playwright releases. If PDF generation reports a missing browser executable, align the image version with the installed package or install Chromium for that package during the image build. The current Dockerfiles also permit `.env` in their build contexts, so review that before publishing container images; `.gitignore` does not control Docker's copied files.
-
 ## Reproduce the setup on another system
 
 Use the same Git commit, runtime versions, dependency versions, environment variable names, and data schemas:
@@ -189,7 +172,7 @@ Use the same Git commit, runtime versions, dependency versions, environment vari
 5. Start MongoDB with the expected database settings. A new database is enough for new sessions; previous chats, users, and sharing records require a separate authorized database migration or restore. They are not stored in Git.
 6. Keep the bundled fixtures and run the health, sign-in, analysis, PDF, test, and build checks above.
 
-**Current limitation:** most backend requirements use minimum versions (`>=`), and there is no committed Python dependency lockfile. Fresh installations can therefore resolve different versions or encounter dependency conflicts. The existing `openai` and `litellm` pins also need to remain compatible with the resolved CrewAI release. The current Docker build installs those same unpinned requirements, so Docker alone does not guarantee an identical dependency set.
+**Current limitation:** most backend requirements use minimum versions (`>=`), and there is no committed Python dependency lockfile. Fresh installations can therefore resolve different versions or encounter dependency conflicts. The existing `openai` and `litellm` pins also need to remain compatible with the resolved CrewAI release.
 
 After obtaining and validating a working backend environment, a maintainer can record its exact installed packages from `backend/`:
 
@@ -198,7 +181,7 @@ python -m pip check
 python -m pip freeze > requirements.lock.txt
 ```
 
-Review and commit that snapshot only after confirming the application and tests work. Future machines can then install it with `python -m pip install -r requirements.lock.txt`. A freeze snapshot is not a universal cross-platform lock: validate it on each target OS/CPU, or pin the runtime, image, and dependencies for a consistent container platform. Resolve installation conflicts in a clean environment rather than using `--no-deps` to bypass them.
+Review and commit that snapshot only after confirming the application and tests work. Future machines can then install it with `python -m pip install -r requirements.lock.txt`. A freeze snapshot is not a universal cross-platform lock: validate it on each target OS/CPU and use the same Python runtime version. Resolve installation conflicts in a clean environment rather than using `--no-deps` to bypass them.
 
 Identical dependencies also do not guarantee identical analysis outputs: live websites, external data, model availability, and generated model responses can change. Preserve permitted input fixtures and record the model and query when comparing results. There is no complete offline mode enabled by these environment templates.
 
@@ -208,9 +191,9 @@ Identical dependencies also do not guarantee identical analysis outputs: live we
 | --- | --- |
 | Frontend says the Clerk key is missing | Set `VITE_CLERK_PUBLISHABLE_KEY` in `frontend/.env`, then restart Vite. |
 | API returns authentication errors | Match the frontend and backend Clerk application/keys; sign in again. |
-| MongoDB connection fails during startup | Start the database; check URI, database credentials, Atlas network access, and container networking. |
+| MongoDB connection fails during startup | Start the database; check URI, database credentials, and Atlas network access if using Atlas. |
 | Gemini returns authentication or model errors | Check `GEMINI_API_KEY`, model access, quota, and the bare `GEMINI_MODEL` ID. |
-| Browser requests fail with CORS/network errors | Check `VITE_API_URL`, `FRONTEND_URL`, API reachability, and HTTPS for deployed services. |
+| Browser requests fail with CORS/network errors | Check `VITE_API_URL=http://localhost:8000`, `FRONTEND_URL=http://localhost:5173`, and that both local servers are running. |
 | PDF generation cannot find Chromium | Run `python -m playwright install chromium` in the active environment, and install Linux browser dependencies if required. |
 | Voice controls are unavailable | The browser must support speech recognition/synthesis and allow microphone access. Browser speech input does not use the optional backend OpenAI key. |
 | Some sources show sample data or no results | Inspect the relevant agent and fixtures. Credentials alone do not implement missing live-source integrations. |
@@ -255,7 +238,7 @@ git diff --cached --name-only
 git diff --cached --stat
 ```
 
-The two real `.env` files, environments, dependencies, logs, generated reports, and build output should be excluded. `README.md`, source files, dependency manifests/lockfiles, fixture data, and both `.env.example` templates should be included when new or changed. Review fixture contents before publishing your copy. `.gitignore` does not untrack files already committed; if a private file is already tracked, remove it from the index explicitly (for example, `git rm --cached backend/.env`). Rotate any credential previously published in Git history.
+The two real `.env` files, environments, installed dependencies, logs, generated reports, build output, and deployment configuration should be excluded. `README.md`, source files, dependency manifests/lockfiles, fixture data, and both `.env.example` templates should be included when new or changed. Review fixture contents before publishing your copy. `.gitignore` does not untrack files already committed; use `git rm --cached PATH` to stop tracking a file while keeping its local copy. Rotate any credential previously published in Git history.
 
 For an initial publication to your empty repository using `main`:
 
