@@ -258,14 +258,3 @@ git push
 ```
 
 Authenticate with your configured GitHub credential manager or SSH setup. For an existing remote with its own commits or collaboration rules, integrate that history or push a feature branch and open a pull request; do not force-push over it.
-
-### Folder without its own Git repository
-
-Only for a separate copy that has no `.git` directory, initialize Git inside the project folder first:
-
-```bash
-git init -b main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY.git
-```
-
-Then follow the ignore check, staging, review, commit, and first-push steps above. A parent directory can have an unrelated repository; initializing inside the project prevents accidentally staging files from that parent.
