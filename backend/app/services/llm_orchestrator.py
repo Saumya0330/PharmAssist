@@ -227,7 +227,7 @@ def plan_and_run_session(
     # RUN AGENTS WITH EXTRACTED PARAMETERS
     # ========================================================================
     print(f"\n{'='*60}")
-    print(f"AGENT EXECUTION: Starting {total_agents} agents")
+    print(f"🚀 AGENT EXECUTION: Starting {total_agents} agents")
     print(f"{'='*60}")
     for idx, agent_key in enumerate(agents, 1):
         db.sessions.update_one(

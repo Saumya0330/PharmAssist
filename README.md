@@ -232,7 +232,13 @@ git branch --show-current
 git status --short
 ```
 
-This checkout's original `origin` points to `https://github.com/prakharraj11/pharmassist.git`. If publishing to your own repository, replace it with your destination:
+The current destination repository is `https://github.com/Saumya0330/PharmAssist.git`. To push there, use the following command (your account needs write access):
+
+```bash
+git remote set-url origin https://github.com/Saumya0330/PharmAssist.git
+```
+
+If publishing to your own repository instead, replace the destination:
 
 ```bash
 git remote set-url origin https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY.git
